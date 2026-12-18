@@ -273,8 +273,8 @@ struct MeshOptions64
 mesh(num_prop: usize, vert_properties: []const f32, tri_verts: []const u32) -> Result[&MeshGL, Status]
     check_shape(num_prop, vert_properties.len, tri_verts.len)?
 
-    Ok(MeshGL(c.meshgl(ptr_cast(c.alloc_meshgl()), ptr_cast(as_ptr(vert_properties)), vert_properties.len / num_prop,
-                       num_prop, ptr_cast(as_ptr(tri_verts)), tri_verts.len / 3)))
+    Ok(MeshGL(c.meshgl(ptr_cast(c.alloc_meshgl()), as_ptr(vert_properties), vert_properties.len / num_prop,
+                       num_prop, as_ptr(tri_verts), tri_verts.len / 3)))
 
 // `mesh`, with the optional arrays of `MeshOptions`.
 mesh_with_options(num_prop: usize, vert_properties: []const f32, tri_verts: []const u32,
@@ -282,13 +282,13 @@ mesh_with_options(num_prop: usize, vert_properties: []const f32, tri_verts: []co
     check_shape(num_prop, vert_properties.len, tri_verts.len)?
     check_options(tri_verts.len, options.merge_from_vert.len, options.merge_to_vert.len, options.halfedge_tangent.len)?
 
-    var o = c.MeshGLOptions(ptr_cast(as_ptr(options.run_index)), options.run_index.len,
-                            ptr_cast(as_ptr(options.run_original_id)), options.run_original_id.len,
-                            ptr_cast(as_ptr(options.merge_from_vert)), ptr_cast(as_ptr(options.merge_to_vert)),
-                            options.merge_from_vert.len, ptr_cast(as_ptr(options.halfedge_tangent)))
+    var o = c.MeshGLOptions(as_ptr(options.run_index), options.run_index.len,
+                            as_ptr(options.run_original_id), options.run_original_id.len,
+                            as_ptr(options.merge_from_vert), as_ptr(options.merge_to_vert),
+                            options.merge_from_vert.len, as_ptr(options.halfedge_tangent))
 
-    Ok(MeshGL(c.meshgl_w_options(ptr_cast(c.alloc_meshgl()), ptr_cast(as_ptr(vert_properties)),
-                                 vert_properties.len / num_prop, num_prop, ptr_cast(as_ptr(tri_verts)),
+    Ok(MeshGL(c.meshgl_w_options(ptr_cast(c.alloc_meshgl()), as_ptr(vert_properties),
+                                 vert_properties.len / num_prop, num_prop, as_ptr(tri_verts),
                                  tri_verts.len / 3, &o)))
 end mesh_with_options
 
@@ -296,21 +296,21 @@ end mesh_with_options
 mesh64(num_prop: usize, vert_properties: []const f64, tri_verts: []const u64) -> Result[&MeshGL64, Status]
     check_shape(num_prop, vert_properties.len, tri_verts.len)?
 
-    Ok(MeshGL64(c.meshgl64(ptr_cast(c.alloc_meshgl64()), ptr_cast(as_ptr(vert_properties)), vert_properties.len / num_prop,
-                           num_prop, ptr_cast(as_ptr(tri_verts)), tri_verts.len / 3)))
+    Ok(MeshGL64(c.meshgl64(ptr_cast(c.alloc_meshgl64()), as_ptr(vert_properties), vert_properties.len / num_prop,
+                           num_prop, as_ptr(tri_verts), tri_verts.len / 3)))
 
 mesh64_with_options(num_prop: usize, vert_properties: []const f64, tri_verts: []const u64,
                     options: MeshOptions64) -> Result[&MeshGL64, Status]
     check_shape(num_prop, vert_properties.len, tri_verts.len)?
     check_options(tri_verts.len, options.merge_from_vert.len, options.merge_to_vert.len, options.halfedge_tangent.len)?
 
-    var o = c.MeshGL64Options(ptr_cast(as_ptr(options.run_index)), options.run_index.len,
-                              ptr_cast(as_ptr(options.run_original_id)), options.run_original_id.len,
-                              ptr_cast(as_ptr(options.merge_from_vert)), ptr_cast(as_ptr(options.merge_to_vert)),
-                              options.merge_from_vert.len, ptr_cast(as_ptr(options.halfedge_tangent)))
+    var o = c.MeshGL64Options(as_ptr(options.run_index), options.run_index.len,
+                              as_ptr(options.run_original_id), options.run_original_id.len,
+                              as_ptr(options.merge_from_vert), as_ptr(options.merge_to_vert),
+                              options.merge_from_vert.len, as_ptr(options.halfedge_tangent))
 
-    Ok(MeshGL64(c.meshgl64_w_options(ptr_cast(c.alloc_meshgl64()), ptr_cast(as_ptr(vert_properties)),
-                                     vert_properties.len / num_prop, num_prop, ptr_cast(as_ptr(tri_verts)),
+    Ok(MeshGL64(c.meshgl64_w_options(ptr_cast(c.alloc_meshgl64()), as_ptr(vert_properties),
+                                     vert_properties.len / num_prop, num_prop, as_ptr(tri_verts),
                                      tri_verts.len / 3, &o)))
 end mesh64_with_options
 

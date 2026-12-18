@@ -210,7 +210,7 @@ tetrahedron() -> &Manifold = wrap(c.tetrahedron(fresh()))
 empty() -> &Manifold = wrap(c.empty(fresh()))
 
 // The convex hull of a set of points.
-hull_points(points: []const Vec3) -> &Manifold = wrap(c.hull_pts(fresh(), ptr_cast(as_ptr(points)), points.len))
+hull_points(points: []const Vec3) -> &Manifold = wrap(c.hull_pts(fresh(), as_ptr(points), points.len))
 
 // A solid read from a mesh: `Err` with the reason where the mesh is not a closed manifold. With a
 // context, the ingest reports progress to it and stops when it is cancelled.
@@ -238,9 +238,9 @@ smooth(mesh: &MeshGL, half_edges: []const usize = [], smoothness: []const f64 = 
     if half_edges.len != smoothness.len then return Err(Status.InvalidConstruction)
 
     val m = ctx match
-        Some(x) -> wrap(c.execution_context_smooth(fresh(), x.handle, mesh.handle, ptr_cast(as_ptr(half_edges)),
-                                                   ptr_cast(as_ptr(smoothness)), half_edges.len))
-        None -> wrap(c.smooth(fresh(), mesh.handle, ptr_cast(as_ptr(half_edges)), ptr_cast(as_ptr(smoothness)), half_edges.len))
+        Some(x) -> wrap(c.execution_context_smooth(fresh(), x.handle, mesh.handle, as_ptr(half_edges),
+                                                   as_ptr(smoothness), half_edges.len))
+        None -> wrap(c.smooth(fresh(), mesh.handle, as_ptr(half_edges), as_ptr(smoothness), half_edges.len))
 
     checked(m)
 end smooth
@@ -250,9 +250,9 @@ smooth64(mesh: &MeshGL64, half_edges: []const usize = [], smoothness: []const f6
     if half_edges.len != smoothness.len then return Err(Status.InvalidConstruction)
 
     val m = ctx match
-        Some(x) -> wrap(c.execution_context_smooth64(fresh(), x.handle, mesh.handle, ptr_cast(as_ptr(half_edges)),
-                                                     ptr_cast(as_ptr(smoothness)), half_edges.len))
-        None -> wrap(c.smooth64(fresh(), mesh.handle, ptr_cast(as_ptr(half_edges)), ptr_cast(as_ptr(smoothness)), half_edges.len))
+        Some(x) -> wrap(c.execution_context_smooth64(fresh(), x.handle, mesh.handle, as_ptr(half_edges),
+                                                     as_ptr(smoothness), half_edges.len))
+        None -> wrap(c.smooth64(fresh(), mesh.handle, as_ptr(half_edges), as_ptr(smoothness), half_edges.len))
 
     checked(m)
 end smooth64
